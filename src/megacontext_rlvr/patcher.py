@@ -311,7 +311,7 @@ def run_pytest(
 def _is_protected_modification(repo_root: Path, rel_path: str, resolved_test_set: set[str]) -> bool:
     """Return True if rel_path modifies a held-out test, test module, or pytest hook/config."""
     norm = normalize_rel_path(rel_path)
-    if is_test_file(norm):
+    if is_test_file(norm.lower()):
         return True
     if Path(norm).name.lower() in _PROTECTED_CONFIG_NAMES:
         return True
