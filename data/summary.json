@@ -1,0 +1,141 @@
+{
+  "model": "subq-savant-1.4",
+  "repos_count": 5,
+  "tasks_mined": 110,
+  "tasks_evaluated": 21,
+  "rollouts_total": 110,
+  "sft_verified_count": 78,
+  "dpo_pairs_count": 83,
+  "pass_at_1": 0.6493,
+  "pass_at_2": 0.6868,
+  "pass_at_4": 0.7091,
+  "tokens": {
+    "total": 103896274,
+    "prompt": 103174040,
+    "cached": 63940992,
+    "cache_hit_rate": 0.6197,
+    "completion": 722234,
+    "reasoning": 680798
+  },
+  "verify_status_counts": {
+    "test_failed": 19,
+    "passed": 78,
+    "parse_error": 11,
+    "apply_error": 2
+  },
+  "effort_ablation": {
+    "high": {
+      "rollouts": 25,
+      "passed": 18,
+      "pass_rate": 0.72,
+      "mean_reasoning_tokens": 5748.6,
+      "mean_completion_tokens": 6185.0,
+      "mean_latency_s": 84.01
+    },
+    "low": {
+      "rollouts": 63,
+      "passed": 42,
+      "pass_rate": 0.6667,
+      "mean_reasoning_tokens": 5488.8,
+      "mean_completion_tokens": 5895.0,
+      "mean_latency_s": 91.75
+    },
+    "max": {
+      "rollouts": 22,
+      "passed": 18,
+      "pass_rate": 0.8182,
+      "mean_reasoning_tokens": 8694.8,
+      "mean_completion_tokens": 8919.2,
+      "mean_latency_s": 125.91
+    }
+  },
+  "context_buckets": [
+    {
+      "bucket": "0-250K",
+      "tasks": 8,
+      "rollouts": 57,
+      "passed": 48,
+      "pass_at_1": 0.8421,
+      "pass_at_4": 0.875,
+      "mean_prompt_tokens": 198841,
+      "total_tokens": 11488604
+    },
+    {
+      "bucket": "1M-2M",
+      "tasks": 7,
+      "rollouts": 31,
+      "passed": 16,
+      "pass_at_1": 0.5161,
+      "pass_at_4": 0.4146,
+      "mean_prompt_tokens": 1410656,
+      "total_tokens": 44129451
+    },
+    {
+      "bucket": "2M-4M",
+      "tasks": 6,
+      "rollouts": 22,
+      "passed": 14,
+      "pass_at_1": 0.6364,
+      "pass_at_4": 0.8316,
+      "mean_prompt_tokens": 2186804,
+      "total_tokens": 48278219
+    }
+  ],
+  "per_repo": [
+    {
+      "repo": "Textualize/rich",
+      "tasks": 3,
+      "rollouts": 24,
+      "passed": 16,
+      "pass_at_1": 0.6667,
+      "pass_at_4": 0.9674,
+      "mean_prompt_tokens": 1345793,
+      "total_tokens": 32574740,
+      "cached_tokens": 21684224
+    },
+    {
+      "repo": "marshmallow-code/marshmallow",
+      "tasks": 4,
+      "rollouts": 29,
+      "passed": 20,
+      "pass_at_1": 0.6897,
+      "pass_at_4": 0.75,
+      "mean_prompt_tokens": 208513,
+      "total_tokens": 6188204,
+      "cached_tokens": 2986752
+    },
+    {
+      "repo": "more-itertools/more-itertools",
+      "tasks": 4,
+      "rollouts": 28,
+      "passed": 28,
+      "pass_at_1": 1.0,
+      "pass_at_4": 1.0,
+      "mean_prompt_tokens": 188825,
+      "total_tokens": 5300400,
+      "cached_tokens": 2676992
+    },
+    {
+      "repo": "networkx/networkx",
+      "tasks": 6,
+      "rollouts": 22,
+      "passed": 14,
+      "pass_at_1": 0.6364,
+      "pass_at_4": 0.8316,
+      "mean_prompt_tokens": 2186804,
+      "total_tokens": 48278219,
+      "cached_tokens": 28441216
+    },
+    {
+      "repo": "tobymao/sqlglot",
+      "tasks": 4,
+      "rollouts": 7,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "mean_prompt_tokens": 1633045,
+      "total_tokens": 11554711,
+      "cached_tokens": 8151808
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: uv sync --locked --extra dev
+      - name: Lint and format check
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+      - name: Run offline pytest suite
+        run: uv run --no-sync pytest -v
+      - name: Verify CLI status and bundled Parquet splits
+        run: |
+          uv run --no-sync megacontext-rlvr status --tasks data/tasks.jsonl --rollouts data/rollouts.jsonl
+          uv run --no-sync python -c "import json, pyarrow.parquet as pq; s = json.loads(open('data/summary.json', encoding='utf-8').read()); assert pq.read_table('data/tasks.parquet').num_rows == s['tasks_mined']; assert pq.read_table('data/rollouts.parquet').num_rows == s['rollouts_total']; assert pq.read_table('data/sft_verified.parquet').num_rows == s['sft_verified_count']; assert pq.read_table('data/dpo_pairs.parquet').num_rows == s['dpo_pairs_count']"

@@ -1,0 +1,21 @@
+[
+  {"repo": "pytest-dev/pytest", "url": "https://github.com/pytest-dev/pytest.git", "max_tasks": 30, "depth": 260},
+  {"repo": "networkx/networkx", "url": "https://github.com/networkx/networkx.git", "max_tasks": 35, "depth": 260},
+  {"repo": "tobymao/sqlglot", "url": "https://github.com/tobymao/sqlglot.git", "max_tasks": 50, "depth": 260},
+  {"repo": "pypa/pip", "url": "https://github.com/pypa/pip.git", "max_tasks": 30, "depth": 260},
+  {"repo": "Textualize/rich", "url": "https://github.com/Textualize/rich.git", "max_tasks": 25, "depth": 260},
+  {"repo": "pallets/werkzeug", "url": "https://github.com/pallets/werkzeug.git", "max_tasks": 25, "depth": 260},
+  {"repo": "urllib3/urllib3", "url": "https://github.com/urllib3/urllib3.git", "max_tasks": 25, "depth": 260},
+  {"repo": "tornadoweb/tornado", "url": "https://github.com/tornadoweb/tornado.git", "max_tasks": 25, "depth": 260},
+  {"repo": "psf/black", "url": "https://github.com/psf/black.git", "max_tasks": 25, "depth": 260},
+  {"repo": "pallets/jinja", "url": "https://github.com/pallets/jinja.git", "max_tasks": 25, "depth": 260},
+  {"repo": "pallets/flask", "url": "https://github.com/pallets/flask.git", "max_tasks": 25, "depth": 260},
+  {"repo": "pallets/click", "url": "https://github.com/pallets/click.git", "max_tasks": 25, "depth": 260},
+  {"repo": "attrs/attrs", "url": "https://github.com/attrs/attrs.git", "max_tasks": 25, "depth": 260},
+  {"repo": "marshmallow-code/marshmallow", "url": "https://github.com/marshmallow-code/marshmallow.git", "max_tasks": 25, "depth": 260},
+  {"repo": "encode/httpx", "url": "https://github.com/encode/httpx.git", "max_tasks": 20, "depth": 260},
+  {"repo": "encode/starlette", "url": "https://github.com/encode/starlette.git", "max_tasks": 20, "depth": 260},
+  {"repo": "more-itertools/more-itertools", "url": "https://github.com/more-itertools/more-itertools.git", "max_tasks": 20, "depth": 260},
+  {"repo": "pypa/packaging", "url": "https://github.com/pypa/packaging.git", "max_tasks": 20, "depth": 260},
+  {"repo": "psf/requests", "url": "https://github.com/psf/requests.git", "max_tasks": 20, "depth": 260}
+]

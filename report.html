@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>megacontext-rlvr Empirical Report (0.104B Tokens)</title>
+<style>
+  body { margin:0; padding:32px; background:#020617; color:#e2e8f0; font-family:system-ui,-apple-system,sans-serif; line-height:1.5; }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { font-size:28px; margin:0 0 8px; color:#f8fafc; }
+  h2 { font-size:18px; margin:32px 0 12px; color:#38bdf8; }
+  .sub { color:#94a3b8; margin-bottom:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-bottom:24px; }
+  .card { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:16px; }
+  .k { font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em; }
+  .v { font-size:24px; font-weight:700; color:#f8fafc; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:#0f172a; border-radius:10px; overflow:hidden; margin-bottom:20px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #1e293b; font-size:13px; }
+  th { color:#94a3b8; font-weight:600; background:#0b1220; }
+  .badge { display:inline-block; background:#1e293b; padding:5px 10px; border-radius:999px; font-size:12px; margin:4px 6px 4px 0; }
+  code { color:#7dd3fc; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>megacontext-rlvr – Whole-Repo Long-Context RLVR &amp; DPO Corpus</h1>
+  <div class="sub">Model: <code>subq-savant-1.4</code> · Deterministically verified via isolated <code>--shared</code> git clone <code>pytest</code> execution</div>
+
+  <div class="grid">
+    <div class="card"><div class="k">Total Tokens</div><div class="v">0.104B</div></div>
+    <div class="card"><div class="k">Verified Tasks</div><div class="v">21</div></div>
+    <div class="card"><div class="k">Total Rollouts</div><div class="v">110</div></div>
+    <div class="card"><div class="k">pass@1 / pass@4</div><div class="v">64.9% / 70.9%</div></div>
+    <div class="card"><div class="k">Verified SFT Traces</div><div class="v">78</div></div>
+    <div class="card"><div class="k">Exact DPO Pairs</div><div class="v">83</div></div>
+    <div class="card"><div class="k">Cached Input Tokens</div><div class="v">63.9M (62.0%)</div></div>
+    <div class="card"><div class="k">Reasoning Tokens</div><div class="v">0.68M</div></div>
+  </div>
+
+  <h2>Context-Length Scaling</h2>
+  <svg viewBox="0 0 860 200" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a;border-radius:12px;font-family:system-ui,-apple-system,sans-serif">
+<text x="16" y="26" fill="#f8fafc" font-size="14" font-weight="600">Verification Pass Rate by Whole-Repo Context Length</text>
+<rect x="620" y="14" width="12" height="12" rx="2" fill="#38bdf8"/>
+<text x="638" y="24" fill="#cbd5e1" font-size="12">pass@1</text>
+<rect x="705" y="14" width="12" height="12" rx="2" fill="#34d399"/>
+<text x="723" y="24" fill="#cbd5e1" font-size="12">pass@4</text>
+<text x="210" y="64" text-anchor="end" fill="#e2e8f0" font-size="12">0-250K</text>
+<rect x="220" y="48" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="48" width="383" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="64" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="64" width="398" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="65" fill="#94a3b8" font-size="11">84.2% / 87.5% (8 tasks)</text>
+<text x="210" y="108" text-anchor="end" fill="#e2e8f0" font-size="12">1M-2M</text>
+<rect x="220" y="92" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="92" width="234" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="108" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="108" width="188" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="109" fill="#94a3b8" font-size="11">51.6% / 41.5% (7 tasks)</text>
+<text x="210" y="152" text-anchor="end" fill="#e2e8f0" font-size="12">2M-4M</text>
+<rect x="220" y="136" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="136" width="289" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="152" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="152" width="378" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="153" fill="#94a3b8" font-size="11">63.6% / 83.2% (6 tasks)</text>
+</svg>
+
+  <h2>Reasoning Effort Ablation</h2>
+  <table>
+    <thead><tr><th>Effort</th><th>Rollouts</th><th>Passed</th><th>Pass Rate</th><th>Mean Reasoning Tokens</th><th>Mean Latency</th></tr></thead>
+    <tbody><tr><td><strong>high</strong></td><td>25</td><td>18</td><td>72.0%</td><td>5,749</td><td>84.0s</td></tr><tr><td><strong>low</strong></td><td>63</td><td>42</td><td>66.7%</td><td>5,489</td><td>91.8s</td></tr><tr><td><strong>max</strong></td><td>22</td><td>18</td><td>81.8%</td><td>8,695</td><td>125.9s</td></tr></tbody>
+  </table>
+
+  <h2>Repository Breakdown</h2>
+  <svg viewBox="0 0 860 288" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a;border-radius:12px;font-family:system-ui,-apple-system,sans-serif">
+<text x="16" y="26" fill="#f8fafc" font-size="14" font-weight="600">Verification Pass Rate by Repository (Sorted by Context Size)</text>
+<rect x="620" y="14" width="12" height="12" rx="2" fill="#38bdf8"/>
+<text x="638" y="24" fill="#cbd5e1" font-size="12">pass@1</text>
+<rect x="705" y="14" width="12" height="12" rx="2" fill="#34d399"/>
+<text x="723" y="24" fill="#cbd5e1" font-size="12">pass@4</text>
+<text x="210" y="64" text-anchor="end" fill="#e2e8f0" font-size="12">more-itertools/more-itertools</text>
+<rect x="220" y="48" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="48" width="455" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="64" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="64" width="455" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="65" fill="#94a3b8" font-size="11">100.0% / 100.0% (189K tok)</text>
+<text x="210" y="108" text-anchor="end" fill="#e2e8f0" font-size="12">marshmallow-code/marshmallow</text>
+<rect x="220" y="92" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="92" width="313" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="108" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="108" width="341" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="109" fill="#94a3b8" font-size="11">69.0% / 75.0% (209K tok)</text>
+<text x="210" y="152" text-anchor="end" fill="#e2e8f0" font-size="12">Textualize/rich</text>
+<rect x="220" y="136" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="136" width="303" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="152" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="152" width="440" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="153" fill="#94a3b8" font-size="11">66.7% / 96.7% (1346K tok)</text>
+<text x="210" y="196" text-anchor="end" fill="#e2e8f0" font-size="12">tobymao/sqlglot</text>
+<rect x="220" y="180" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="180" width="2" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="196" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="196" width="2" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="197" fill="#94a3b8" font-size="11">0.0% / 0.0% (1633K tok)</text>
+<text x="210" y="240" text-anchor="end" fill="#e2e8f0" font-size="12">networkx/networkx</text>
+<rect x="220" y="224" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="224" width="289" height="12" rx="3" fill="#38bdf8"/>
+<rect x="220" y="240" width="455" height="12" rx="3" fill="#1e293b"/>
+<rect x="220" y="240" width="378" height="12" rx="3" fill="#34d399"/>
+<text x="685" y="241" fill="#94a3b8" font-size="11">63.6% / 83.2% (2187K tok)</text>
+</svg>
+  <table style="margin-top:16px">
+    <thead><tr><th>Repository</th><th>Tasks</th><th>Rollouts</th><th>Mean Context</th><th>Total Tokens</th><th>pass@1</th><th>pass@4</th></tr></thead>
+    <tbody><tr><td><code>networkx/networkx</code></td><td>6</td><td>22</td><td>2,186,804</td><td>48.28M</td><td>63.6%</td><td>83.2%</td></tr><tr><td><code>Textualize/rich</code></td><td>3</td><td>24</td><td>1,345,793</td><td>32.57M</td><td>66.7%</td><td>96.7%</td></tr><tr><td><code>tobymao/sqlglot</code></td><td>4</td><td>7</td><td>1,633,045</td><td>11.55M</td><td>0.0%</td><td>0.0%</td></tr><tr><td><code>marshmallow-code/marshmallow</code></td><td>4</td><td>29</td><td>208,513</td><td>6.19M</td><td>69.0%</td><td>75.0%</td></tr><tr><td><code>more-itertools/more-itertools</code></td><td>4</td><td>28</td><td>188,825</td><td>5.30M</td><td>100.0%</td><td>100.0%</td></tr></tbody>
+  </table>
+
+  <h2>Verification Outcome Taxonomy</h2>
+  <div><span class="badge">apply_error: <strong>2</strong></span> <span class="badge">parse_error: <strong>11</strong></span> <span class="badge">passed: <strong>78</strong></span> <span class="badge">test_failed: <strong>19</strong></span></div>
+</div>
+</body>
+</html>
